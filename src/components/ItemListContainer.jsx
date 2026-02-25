@@ -1,9 +1,14 @@
 import ItemList from './ItemList'
-import FetchProducts from './FetchProducts'
-import { useFetch } from '../custom-hooks/useFetch'
+import { useState, useEffect } from 'react'
 
 function ItemListContainer () {
-  const items = useFetch()
+  const [items, setItems] = useState([])
+    
+    useEffect(() => {
+      fetch('https://dummyjson.com/products')
+        .then(res => res.json())
+        .then(data => setItems(data.products))
+    }, [])
 
   return ( 
     <ItemList items={items} />
