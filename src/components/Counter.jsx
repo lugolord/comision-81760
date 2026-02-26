@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 function Counter () {
   const [count, setCount] = useState(0)
@@ -6,28 +6,27 @@ function Counter () {
   const handleSumar = () => setCount(count + 1)
   const handleRestar = () => setCount(count - 1)
 
-  // useEffect(() => { // efecto
-  //   console.log('hola')
-
-  //   return () => { // funcion de limpieza/cleanup function
-  //     console.log('se desmonto el counter')
-  //   }
-  // }, [count]) // array de dependencias
-
-  // [] -> el efecto se ejecuta 1 sola vez, en el montaje
-  // [a] -> el efecto se ejecuta en el montaje y cuando cambia el valor de "a"
-  // se desmonta -> hacer la funcion de limpieza
-
   return (
-    <div className='flex flex-col w-2/3 gap-3'>
-      <p className='text-center'>{count}</p>
+    <div className='flex w-2/3 gap-3 mt-5'>
       <button 
-        className='bg-green-500 px-5 py-2 rounded' 
+        className='bg-black px-5 py-2 rounded' 
         onClick={handleSumar}
       >
         sumar
       </button>
-      <button className='bg-red-500 px-5 py-2 rounded' onClick={handleRestar}>restar</button>
+      <p className='text-center'>{count}</p>
+      <button 
+        className='bg-white px-5 py-2 text-black rounded' 
+        onClick={handleRestar}
+        disabled={count === 1}
+      >
+        restar
+      </button>
+      <button 
+        className='bg- px-5 py-2 bg-[#605dff] text-white rounded' 
+      >
+        agregar al carrito
+      </button>
     </div>
   )
 }

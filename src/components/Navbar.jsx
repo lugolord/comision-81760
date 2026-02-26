@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 function Navbar ({ categories }) {
   return (
     <div className="navbar bg-primary shadow-sm">
@@ -20,7 +22,7 @@ function Navbar ({ categories }) {
             <li><a>Item 3</a></li>
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">Tiendita</a>
+        <Link to='/' className="btn btn-ghost text-xl">Tiendita</Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
@@ -28,14 +30,16 @@ function Navbar ({ categories }) {
             <details>
               <summary>categorias</summary>
               <ul className="p-2 bg-base-100 z-1 w-96 grid grid-cols-2">
-                {categories.map(cat => <li key={cat}><a>{cat}</a></li>)}
+                {categories.map(cat => (
+                  <li key={cat}><Link to={`/category/${cat}`}>{cat}</Link></li>
+                ))}
               </ul>
             </details>
           </li>
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Cart 🛒 0</a>
+        <Link to='/cart' className="btn">Cart 🛒 0</Link>
       </div>
     </div>
   )

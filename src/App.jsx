@@ -1,12 +1,8 @@
-import NavbarContainer from './components/NavbarContainer'
-import ItemListContainer from './components/ItemListContainer'
+import AppRouter from './router/AppRouter'
 
 function App () {
   return (
-    <>
-      <NavbarContainer />
-      <ItemListContainer />
-    </>
+    <AppRouter />
   )
 }
 
