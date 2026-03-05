@@ -10,7 +10,7 @@ function ItemDetail ({ item }) {
         <h2 className='text-2xl font-bold'>{item.title}</h2>
         <p className='text-green-400'>$ {item.price}</p>
         <p>{item.description}</p>
-        <Counter />
+        <Counter item={item} />
       </div>
     </div>
   )

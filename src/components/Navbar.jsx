@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import CartWidget from './CartWidget'
 
 function Navbar ({ categories }) {
   return (
@@ -38,9 +39,7 @@ function Navbar ({ categories }) {
           </li>
         </ul>
       </div>
-      <div className="navbar-end">
-        <Link to='/cart' className="btn">Cart 🛒 0</Link>
-      </div>
+      <CartWidget />
     </div>
   )
 }
