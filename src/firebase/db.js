@@ -1,4 +1,11 @@
-import { getFirestore, collection, getDocs } from "firebase/firestore"
+import { 
+  getFirestore, 
+  collection, 
+  getDocs, 
+  query, 
+  where, 
+} 
+from "firebase/firestore"
 import { app } from './config'
 
 const db = getFirestore(app)
@@ -23,4 +30,16 @@ export const getCategories = async () => {
   })
 
   return categories
+}
+
+export const getProductsByCategory = async (category) => {
+  const q = query(collection(db, "products"), where("category", "==", category))
+  const querySnapshot = await getDocs(q)
+  const products = []
+  
+  querySnapshot.forEach((doc) => {
+    products.push({...doc.data(), id: doc.id})
+  })
+
+  return products
 }
