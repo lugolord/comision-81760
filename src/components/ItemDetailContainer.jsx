@@ -1,20 +1,24 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router'
 import ItemDetail from './ItemDetail'
+import { getDetail } from '../firebase/db'
 
 function ItemDetailContainer () {
   const [item, setItem] = useState({
-    title: '',
+    name: '',
     price: 0,
     description: '',
-    thumbnail: null
+    image: null
   })
   const { id } = useParams()
   
   useEffect(() => {
-    fetch(`https://dummyjson.com/products/${id}`)
-      .then(res => res.json())
-      .then(data => setItem(data))
+    // fetch(`https://dummyjson.com/products/${id}`)
+    //   .then(res => res.json())
+    //   .then(data => setItem(data))
+    
+    getDetail(id)
+    .then(detail => setItem(detail))
   }, [id])
 
   return (
