@@ -7,11 +7,11 @@ function Item ({ prod }) {
     <div className="card border bg-zinc-950">
       <figure>
         <img
-          src={prod.thumbnail}
-          alt={prod.title} />
+          src={prod.image}
+          alt={prod.name} />
       </figure>
       <div className="card-body">
-        <h2 className="card-title">{prod.title}</h2>
+        <h2 className="card-title">{prod.name}</h2>
         <p>{prod.description}</p>
         <div className="card-actions justify-end">
           <button 
