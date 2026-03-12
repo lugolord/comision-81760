@@ -13,3 +13,14 @@ export const getProducts = async () => {
 
   return products
 }
+
+export const getCategories = async () => {
+  const querySnapshot = await getDocs(collection(db, "categories"))
+  const categories = []
+  
+  querySnapshot.forEach((doc) => {
+    categories.push(doc.data().name)
+  })
+
+  return categories
+}
