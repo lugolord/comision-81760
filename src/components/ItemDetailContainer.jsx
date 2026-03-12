@@ -13,10 +13,6 @@ function ItemDetailContainer () {
   const { id } = useParams()
   
   useEffect(() => {
-    // fetch(`https://dummyjson.com/products/${id}`)
-    //   .then(res => res.json())
-    //   .then(data => setItem(data))
-    
     getDetail(id)
     .then(detail => setItem(detail))
   }, [id])
