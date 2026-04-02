@@ -1,16 +1,41 @@
-# React + Vite
+# 🛒 Ecommerce App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web de ecommerce desarrollada con **React** y **Firebase**. Permite a los usuarios explorar productos, agregarlos al carrito y finalizar una compra de forma simple e intuitiva.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologías utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [React](https://react.dev/)
+- [Firebase](https://firebase.google.com/)
+- [React Router](https://reactrouter.com/)
+- [Vite](https://vitejs.dev/) (opcional, si lo usaste)
 
-## React Compiler
+## ✨ Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 📦 Visualización de lista de productos
+- 🛍️ Agregar y eliminar productos del carrito
+- 🧮 Cálculo automático del total de compra
+- 🧾 Finalización de compra
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📸 Demo
+
+Puedes ver la aplicación en funcionamiento aquí:
+
+👉 _Agrega aquí el link a tu demo (por ejemplo Vercel o Netlify)_
+
+## 📂 Instalación y uso
+
+Sigue estos pasos para correr el proyecto de forma local:
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/tu-usuario/tu-repo.git
+
+# Entrar al proyecto
+cd tu-repo
+
+# Instalar dependencias
+npm install
+
+# Ejecutar en desarrollo
+npm run dev

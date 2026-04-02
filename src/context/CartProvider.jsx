@@ -22,8 +22,12 @@ function CartProvider ({ children }) {
 
   const getItemsQuantity = () => cart.reduce((acc, current) => acc + current.count, 0)
 
+  const getTotal = () => cart.reduce((acc, current) => acc + current.price*current.count , 0)
+
+  const clearCart = () => setCart([])
+
   return (
-    <CartContext.Provider value={{ cart, addToCart, getItemsQuantity }}>
+    <CartContext.Provider value={{ clearCart, cart, addToCart, getItemsQuantity, getTotal }}>
       {children}
     </CartContext.Provider>
   )

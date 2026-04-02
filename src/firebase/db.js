@@ -5,10 +5,12 @@ import {
   query, 
   where, 
   doc, 
-  getDoc 
+  getDoc,
+  addDoc 
 } 
 from "firebase/firestore"
 import { app } from './config'
+import toast from 'react-hot-toast'
 
 const db = getFirestore(app)
 
@@ -55,5 +57,13 @@ export const getDetail = async (id) => {
   } else {
     // docSnap.data() will be undefined in this case
     console.log("No such document!")
+  }
+}
+
+export const createOrder = async (order) => {
+  const docRef = await addDoc(collection(db, "orders"), order)
+  
+  if (docRef.id) {
+    toast(`Muchas gracias por tu compra. El ID de tu orden es: ${docRef.id}`)
   }
 }

@@ -1,14 +1,16 @@
 import { useState, useContext } from 'react'
 import { CartContext } from '../context/CartContext'
+import toast from 'react-hot-toast'
 
 function Counter ({ item }) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(1)
   const { addToCart } = useContext(CartContext)
 
   const handleSumar = () => setCount(count + 1)
   const handleRestar = () => setCount(count - 1)
   const handleAddToCart = () => {
     addToCart({...item, count})
+    toast('se agrego el producto al carrito!', {position: 'bottom-right'})
   }
 
   return (

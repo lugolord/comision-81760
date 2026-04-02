@@ -2,6 +2,7 @@ import ItemList from './ItemList'
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router'
 import { getProducts, getProductsByCategory } from '../firebase/db'
+import Loader from './Loader'
 
 function ItemListContainer () {
   const [items, setItems] = useState([])
@@ -16,6 +17,10 @@ function ItemListContainer () {
         .then(prods => setItems(prods))
     }
   }, [categoryName])
+
+  if (!items.length) {
+    return <Loader />
+  }
 
   return ( 
     <ItemList items={items} />
